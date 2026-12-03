@@ -1,6 +1,6 @@
 # Apple BI - report as of 2026-12-03
 
-Active valid listings: **5154**, days of data: **2** (2026-11-30 - 2026-12-03)
+Active valid listings: **5155**, days of data: **2** (2026-11-30 - 2026-12-03)
 
 ## 1. Marketplaces and data quality
 
@@ -8,7 +8,7 @@ All listings ever seen, by validation result.
 
 | Marketplace | Total | OK | accessory | buy_request | exchange | fake_or_partial | model_unknown | no_price | not_apple_device | other_brand | parts_or_broken | price_out_of_range | % valid |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Bazoš.cz | 7532 | 4529 | 1104 | 46 | 24 | 49 | 564 | 93 | 221 | 9 | 655 | 238 | 60 % |
+| Bazoš.cz | 7533 | 4530 | 1104 | 46 | 24 | 49 | 564 | 93 | 221 | 9 | 655 | 238 | 60 % |
 | Hyperinzerce.cz | 28 | 12 | 3 | 0 | 0 | 0 | 2 | 4 | 3 | 0 | 3 | 1 | 43 % |
 | Inzerko.cz | 1596 | 667 | 100 | 4 | 1 | 9 | 18 | 7 | 709 | 57 | 5 | 19 | 42 % |
 
@@ -29,7 +29,7 @@ Top 25 most frequent configurations, listing counts in brackets. Spread = differ
 | iPhone 17 Pro | 256 | 116 | 24 000 (110) | - | 27 500 (6) | 15 % |
 | iPhone 14 | 128 | 111 | 7 999 (102) | 4 000 (1) | 9 000 (8) | 125 % |
 | iPhone 16 Pro | 256 | 108 | 17 945 (104) | - | 20 150 (4) | 12 % |
-| Apple Watch | ? | 104 | 2 350 (84) | - | 4 500 (20) | 91 % |
+| Apple Watch | ? | 105 | 2 500 (85) | - | 4 500 (20) | 80 % |
 | iPhone 17 | 256 | 97 | 19 990 (95) | 8 200 (1) | 21 500 (1) | 162 % |
 | iPhone 13 Pro | 128 | 93 | 8 500 (85) | 7 500 (2) | 9 500 (6) | 27 % |
 | iPhone 15 Pro | 256 | 87 | 14 500 (79) | - | 16 500 (8) | 14 % |
@@ -74,7 +74,7 @@ Top 25 most frequent configurations, listing counts in brackets. Spread = differ
 | Moravskoslezský | 481 | 100 |
 | Středočeský | 406 | 97 |
 | Jihočeský | 283 | 102 |
-| Plzeňský | 206 | 100 |
+| Plzeňský | 207 | 100 |
 | Ústecký | 193 | 100 |
 | Olomoucký | 170 | 107 |
 | Královéhradecký | 156 | 100 |
