@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+data/*.sqlite
+data/*.sqlite-journal
+output/*.log
+output/powerbi/
+output/charts.html
+site/
+daily_run.cmd
+docs/report_outline.md
