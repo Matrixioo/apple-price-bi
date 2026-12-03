@@ -4,6 +4,8 @@ A small BI project I built to compare prices of used Apple devices on Czech clas
 
 The idea: if you buy and resell used iPhones or MacBooks, where should you buy, what price should you ask, and how fast do models lose value?
 
+Live charts (updated every day): https://matrixioo.github.io/apple-price-bi/
+
 ## How it works
 
 1. Scrapers collect Apple listings from the three sites once a day and save the raw data to `data/raw/` (one small file per day).
