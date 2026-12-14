@@ -23,6 +23,14 @@ PSC2_TO_KRAJ = {
     "77": "Olomoucký", "78": "Olomoucký", "79": "Moravskoslezský",
 }
 
+# Postal districts that cross region borders (first 3 digits of the PSČ)
+PSC3_TO_KRAJ = {
+    **{f"{i}": "Vysočina" for i in range(393, 397)},          # Pelhřimov, Pacov, Humpolec
+    **{f"{i}": "Vysočina" for i in range(674, 677)},          # Třebíč, Moravské Budějovice
+    **{f"{i}": "Královéhradecký" for i in range(516, 519)},   # Rychnov nad Kněžnou, Dobruška
+    "790": "Olomoucký",                                       # Jeseník
+}
+
 # Larger cities - for marketplaces without a postal code (Hyperinzerce, Inzerko)
 CITY_TO_KRAJ = {
     "praha": "Praha", "prague": "Praha", "brno": "Jihomoravský", "ostrava": "Moravskoslezský",
@@ -49,6 +57,8 @@ def _fold(s: str) -> str:
 
 
 def region_for(postal_code: str, location: str) -> str:
+    if postal_code and postal_code[:3] in PSC3_TO_KRAJ:
+        return PSC3_TO_KRAJ[postal_code[:3]]
     if postal_code and len(postal_code) >= 2 and postal_code[:2] in PSC2_TO_KRAJ:
         return PSC2_TO_KRAJ[postal_code[:2]]
     loc = _fold(location)

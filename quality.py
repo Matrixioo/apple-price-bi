@@ -1,9 +1,13 @@
 """Measure how often the pipeline gets listings wrong.
 
-    python quality.py sample [--n 70] [--day YYYY-MM-DD]   # draw a random sample to label by hand
-    python quality.py evaluate                             # compare the pipeline with the hand labels
+    python quality.py sample --set test [--n 70] [--day YYYY-MM-DD]   # draw a random sample to label by hand
+    python quality.py evaluate --set test                             # compare the pipeline with the hand labels
 
-The sample file data/quality/sample.csv holds the raw listing as it was scraped plus
+Two samples are kept apart, like in machine learning:
+- dev:  used to find errors and fix the rules (so its accuracy after the fixes is optimistic);
+- test: drawn later, never looked at while fixing; this is the honest accuracy.
+
+A sample file data/quality/<set>.csv holds the raw listing as it was scraped plus
 empty "true_*" columns. The pipeline's own answers are NOT in the file, so the person
 labelling it is not influenced by them (blind labelling). `evaluate` runs the current
 parser on the same raw fields and compares field by field, so the numbers can be
@@ -28,9 +32,8 @@ from etl.regions import region_for
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parent
-SAMPLE = ROOT / "data" / "quality" / "sample.csv"
-OUT = ROOT / "output" / "quality.md"
-SEED = 42
+QDIR = ROOT / "data" / "quality"
+SEEDS = {"dev": 42, "test": 7}
 # the sample file is public, so contacts that sellers put into the text are masked
 EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
 PHONE_RE = re.compile(r"(?:\+?420\s?)?\b\d{3}\s?\d{3}\s?\d{3}\b")
@@ -46,15 +49,21 @@ LABEL_COLS = ["true_valid", "true_family", "true_model", "true_storage_gb", "tru
 
 
 # ---------------------------------------------------------------- sample
-def cmd_sample(n_per_marketplace: int, day: str | None) -> None:
+def cmd_sample(name: str, n_per_marketplace: int, day: str | None) -> None:
+    SAMPLE = QDIR / f"{name}.csv"
     if SAMPLE.exists():
         sys.exit(f"{SAMPLE} already exists - delete it first if you really want a new sample.")
     days = list(load_days(ROOT / "data" / "raw"))
     d, listings, _ = next((x for x in days if str(x[0]) == day), days[-1]) if day else days[-1]
+    used = set()  # listings already in another sample are left out
+    for other in QDIR.glob("*.csv"):
+        with other.open(encoding="utf-8-sig", newline="") as f:
+            used |= {r["id"] for r in csv.DictReader(f, delimiter=";")}
     by_mp = defaultdict(list)
     for r in listings:
-        by_mp[r.source].append(r)
-    rng = random.Random(SEED)
+        if f"{r.source}:{r.external_id}" not in used:
+            by_mp[r.source].append(r)
+    rng = random.Random(SEEDS.get(name, 1))
     rows = []
     for mp in sorted(by_mp):
         for r in rng.sample(by_mp[mp], min(n_per_marketplace, len(by_mp[mp]))):
@@ -103,13 +112,15 @@ def pct(k: int, n: int) -> str:
     return f"{100 * k / n:.1f} % ({100 * lo:.0f}-{100 * hi:.0f} %)"
 
 
-def cmd_evaluate() -> None:
+def cmd_evaluate(name: str, out: Path | None) -> None:
+    SAMPLE = QDIR / f"{name}.csv"
+    OUT = out or ROOT / "output" / f"quality_{name}.md"
     with SAMPLE.open(encoding="utf-8-sig", newline="") as f:
         rows = [r for r in csv.DictReader(f, delimiter=";") if r["true_valid"].strip() in ("0", "1")]
     if not rows:
         sys.exit("No labelled rows yet (fill in true_valid = 1 or 0).")
-    md = ["# Pipeline accuracy\n",
-          f"Hand-labelled random sample: **{len(rows)} listings**, stratified by marketplace. "
+    md = [f"# Pipeline accuracy: {name} sample\n",
+          f"Hand-labelled random sample `data/quality/{name}.csv`: **{len(rows)} listings**, stratified by marketplace. "
           "Accuracy is shown with a 95 % confidence interval (Wilson). "
           "Labelling rules are in `docs/quality_labelling.md`.\n"]
 
@@ -181,8 +192,11 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("sample")
+    s.add_argument("--set", default="test", help="sample name: dev or test")
     s.add_argument("--n", type=int, default=70, help="listings per marketplace")
     s.add_argument("--day", help="raw day to sample from (default: latest)")
-    sub.add_parser("evaluate")
+    e = sub.add_parser("evaluate")
+    e.add_argument("--set", default="test", help="sample name: dev or test")
+    e.add_argument("--out", type=Path, help="report path (default output/quality_<set>.md)")
     a = ap.parse_args()
-    cmd_sample(a.n, a.day) if a.cmd == "sample" else cmd_evaluate()
+    cmd_sample(a.set, a.n, a.day) if a.cmd == "sample" else cmd_evaluate(a.set, a.out)

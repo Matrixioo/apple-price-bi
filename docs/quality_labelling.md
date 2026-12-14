@@ -25,6 +25,8 @@ Decisions used in the current sample:
 - `like_new` only for explicit wording: jako nový, zánovní, perfektní / top stav, bez škrábanců, stav A+, no signs of use. "Pěkný", "výborný" or "super stav" is `used`.
 - A cracked display or back glass counts as damaged (`true_valid = 0`); a cracked screen protector does not.
 - A listing offering "sale or exchange" with a price counts as a sale.
+- "Rozbalený" (unboxed, otherwise new) is `like_new`; `new` means sealed / never used.
+- Two devices in one listing (two phones, phone + watch, iPad + iPhone) is `true_valid = 0`; a phone with cables, cases or a power bank is a sale.
 
 Rows with an empty `true_valid` are skipped, so the sample can be labelled in parts.
 For rows with `true_valid = 0` only `true_valid` (and optionally `notes`) is needed.

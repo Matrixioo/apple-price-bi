@@ -25,9 +25,12 @@ CYR = [
 EXCLUDE = [
     ("buy_request", r"\bkoup[ií]m\b|\bsh[aá]n[ií]m\b|\bpoptávk|\bкуплю\b|\bищу\b"),
     ("accessory", r"\bkryt|\bobal\b|\bobaly\b|pouzdr|\bsklo\b|\bfólie|nab[ií]je[čc]|\bkabel|adapt[eé]r|"
-                  r"\bdr[žz][aá]k|\bstojan|\bře[mn][ií]nek|\bpásek|\bstrap\b|\bcase\b|чехол|стекло|зарядк|"
-                  r"\bkrabice\b|\bkrabička\b|\bbox only"),
-    ("parts_or_broken", r"na d[ií]ly|n[aá]hradn[ií] d[ií]l|nefunk[čc]n|rozbit|praskl|\bvadn|blokov|zablok|icloud lock|\blocked\b|"
+                  r"\bdr[žz][aá]k|\bstojan|\b[řr]e[mn][ií]nek|\bpásek|\bstrap\b|\bcase\b|чехол|стекло|зарядк|"
+                  r"\bkrabice\b|\bkrabička\b|\bbox only|"
+                  # "for iPhone": 'Displej pro iPhone 16 Pro', 'Kryt na iPhone'
+                  r"\b(?:pro|na) (?:apple )?iphone|^(?:nov\w* |origin\w* )?displ(?:ej|ay)\b"),
+    ("parts_or_broken", r"na d[ií]ly|n[aá]hradn[ií] d[ií]l|nefunk[čc]n|rozbit|praskl|\bvadn|"
+                        r"(?<!ne)(?<!od)blokov|zablok|icloud lock|\blocked\b|"
                         r"zam[čc]en|заблок|на запчаст|разбит|сломан|\bbez displeje"),
     ("exchange", r"\bvym[eě]n[ií]m\b|обмен"),
     ("other_brand", r"xiaomi|redmi|samsung|huawei|garmin|amazfit|honor\b|realme|oneplus|motorola|"
@@ -38,13 +41,18 @@ EXCLUDE = [
 EXCLUDE_RE = [(k, re.compile(p, re.I)) for k, p in EXCLUDE]
 
 CONDITION_RULES = [  # order matters: "jako nový" (like new) must become like_new, not new
-    ("like_new", r"z[aá]novn|jako nov|\btop stav|perfektn[ií] stav|v[yý]born[ýy] stav|как нов|идеальн|отличн"),
-    ("new", r"nerozbalen|zabalen[ýy]|\bnov[ýyáé]\b|\bnew\b|\bsealed\b|\bновый\b|запечатан"),
+    ("like_new", r"z[aá]novn|jako nov|ve stavu nov|\btop stav|perfektn\w* stav|bez [šs]kr[aá]b[ae]nc|"
+                 r"bez od[eě]rek|bez zn[aá]mek|nenese [žz][aá]dn|stav a\+|"
+                 r"как нов|идеальн|отличн"),
+    # "nová baterie" / "nový kabel" (new battery / cable) does not make the device new
+    ("new", r"nerozbalen|zabalen[ýy]|\bnov[ýyáé]\b(?!\s+(?:bater|displ|sklo|ochrann|kabel|obal|kryt|nab[ií]j|"
+            r"pouzd|[řr]em[ií]n|origin[aá]ln[ií] (?:bater|nab[ií]j|kabel)))|\bnew\b|\bsealed\b|\bновый\b|запечатан"),
 ]
 CONDITION_RE = [(k, re.compile(p, re.I)) for k, p in CONDITION_RULES]
 
 BATTERY_RE = re.compile(r"(?:bat\w*|kondic\w*|zdrav\w*|батаре\w*|акб|health|bh)\D{0,20}?(\d{2,3})\s*%", re.I)
-STORAGE_RE = re.compile(r"(\d{2,4})\s*(?:gb|g\b|giga)|(\d)\s*tb\b", re.I)
+BATTERY_AFTER_RE = re.compile(r"(\d{2,3})\s*%\s*(?:kondic\w*\s*)?(?:bat\w*|kondic\w*|батаре\w*|акб)", re.I)  # '100% baterie'
+STORAGE_RE =re.compile(r"(\d{2,4})\s*(?:gb|g\b|giga)|(\d)\s*tb\b", re.I)
 RAM_SSD_RE = re.compile(r"\b(\d{1,2})\s*/\s*(\d{3,4})\b")
 VALID_STORAGE = {16, 32, 64, 128, 256, 512, 1024, 2048}
 CHIP_RE = re.compile(r"\bm([1-5])\s*(pro|max|ultra)?\b", re.I)
@@ -67,7 +75,10 @@ def fold(s: str) -> str:
     # Czech slang / typos: iPhony, iphon, Airpody, 'Apple 17 Pro'
     s = re.sub(r"\biphon[ydaeu]?\b", "iphone", s)
     s = re.sub(r"\bair\s?pod[yse]?\b", "airpods", s)
-    s = re.sub(r"\bapple\s+(1[1-7])\b", r"iphone \1", s)
+    s = re.sub(r"\bapple\s+(1[1-8])\b", r"iphone \1", s)
+    # glued words: 'iPhone 15Pro', '12 Pro128GB'
+    s = re.sub(r"(\d)(pro|max|plus|mini)\b", r"\1 \2", s)
+    s = re.sub(r"\b(pro|max|plus|mini)(\d)", r"\1 \2", s)
     return re.sub(r"\s+", " ", s).strip()
 
 
@@ -98,15 +109,15 @@ def _iphone(t: str, hint: str) -> str | None:
     m = re.search(r"iphone\s*(se|xs max|xs|xr|x|\d{1,2})\s*(pro\s*max|pro|plus|mini|max|air|e)?\b", t)
     if not m and hint == "phone":
         # titles without the word iPhone: '15 pro max 1t', '13 mini'
-        m = re.match(r"\s*(1[1-7]|x[rs]?)\s*(pro\s*max|pro|plus|mini|e)?\b", t)
+        m = re.match(r"\s*(1[1-8]|x[rs]?)\s*(pro\s*max|pro|plus|mini|e)?\b", t)
     if not m:
         return "iPhone" if "iphone" in t else None
     gen = m.group(1).upper().replace("XS MAX", "XS Max")
     if gen == "SE":
-        g = re.search(r"se\s*20(16|20|22)\b|se\s*\(?([1-3])\b", t)
+        g = re.search(r"se\s*\(?20(16|20|22)\b|se\s*\(?([1-3])\b", t)
         if g:
             gen = "SE " + (g.group(2) or {"16": "1", "20": "2", "22": "3"}[g.group(1)])
-    elif gen.isdigit() and not (4 <= int(gen) <= 17):
+    elif gen.isdigit() and not (4 <= int(gen) <= 18):
         return "iPhone"
     variant = re.sub(r"\s+", " ", m.group(2) or "").title()
     if gen == "SE" or gen.startswith("SE "):
@@ -123,6 +134,13 @@ def _ipad(t: str) -> str:
         size = SCREEN_RE.search(t) or re.search(r"pro\s*(11|12[.,]9|13)\b", t)
         return f"iPad Pro {size.group(1).replace(',', '.')}" if size else "iPad Pro"
     gen = re.search(r"(\d{1,2})\.?\s*(?:gen|generace|generation|th|rd|nd|поколен)", t)
+    if not line and not gen:
+        if re.search(r"\ba16\b", t):
+            return "iPad (11. gen)"
+        # 'iPad 11 (2025)', but not a screen size like 'iPad 10.9'
+        g = re.search(r"ipad (\d{1,2})\b(?![.,]\d|\s*(?:\"|”|palc|inch))", t)
+        if g and 5 <= int(g.group(1)) <= 11:
+            return f"iPad ({g.group(1)}. gen)"
     name = f"iPad {line}".strip()
     return f"{name} ({gen.group(1)}. gen)" if gen else name
 
@@ -166,17 +184,22 @@ def parse(title: str, description: str = "", hint: str = "", price: int | None =
     p = Parsed()
 
     # 1) noise
+    # accessories / exchange / buy requests are checked in the title only (descriptions often say
+    # "+ obal zdarma" = free case included), and only before the first "+": 'iPhone 12 + 2 kabely'
+    t_main = t.split("+")[0]
+    # a cracked screen protector is not a broken phone
+    full_broken = re.sub(r"ochrann\w* sk\w*[^.]{0,40}?praskl\w*", "", full)
     for reason, rx in EXCLUDE_RE:
-        # accessories / exchange / buy requests are checked in the title only
-        # (descriptions often say "+ obal zdarma" = free case included)
-        target = full if reason == "parts_or_broken" else t
+        target = full_broken if reason == "parts_or_broken" else t_main
         if rx.search(target):
             p.is_valid, p.invalid_reason = False, reason
             break
 
     # 2) family + model
-    if "iphone" in t or (hint == "phone" and re.match(r"\s*(1[1-7]|x[rs]?)\b", t)):
+    if "iphone" in t or (hint == "phone" and re.match(r"\s*(1[1-8]|x[rs]?)\b", t)):
         p.family, p.model = "iPhone", _iphone(t, hint)
+        if p.model == "iPhone":  # title is just 'iPhone' - the model is often in the description
+            p.model = _iphone(fold(description), "") or "iPhone"
     elif "ipad" in t:
         p.family, p.model = "iPad", _ipad(t)
     elif "macbook" in t:
@@ -194,16 +217,18 @@ def parse(title: str, description: str = "", hint: str = "", price: int | None =
 
     if p.family is None and p.is_valid:
         p.is_valid, p.invalid_reason = False, "not_apple_device"
-    elif p.model == "iPhone" and p.is_valid:
+    elif p.model in ("iPhone", "MacBook", "AirPods") and p.is_valid:
         # "iPhone 256 GB" without a generation - nothing to compare the price with
         p.is_valid, p.invalid_reason = False, "model_unknown"
 
     # 3) attributes
-    for m in STORAGE_RE.finditer(full):
-        gb = int(m.group(1)) if m.group(1) else int(m.group(2)) * 1024
-        if gb in VALID_STORAGE:
-            p.storage_gb = gb
-            break
+    found = [int(m.group(1)) if m.group(1) else int(m.group(2)) * 1024 for m in STORAGE_RE.finditer(full)]
+    found = [gb for gb in found if gb in VALID_STORAGE]
+    if p.family in ("MacBook", "iMac", "Mac mini", "Mac Studio") and found:
+        # '16 GB / 512 GB SSD': the first number is RAM, the disk is the largest one
+        p.storage_gb = max(found)
+    elif found:
+        p.storage_gb = found[0]
     if p.storage_gb is None:  # RAM/SSD notation: '8/256', '16/512'
         rs = RAM_SSD_RE.search(full)
         if rs and int(rs.group(2)) in VALID_STORAGE:
@@ -217,7 +242,7 @@ def parse(title: str, description: str = "", hint: str = "", price: int | None =
     chip = CHIP_RE.search(t)
     p.chip = f"M{chip.group(1)}" if chip and p.family in ("MacBook", "iMac", "Mac mini", "Mac Studio", "iPad") else None
 
-    b = BATTERY_RE.search(full)
+    b = BATTERY_RE.search(full) or BATTERY_AFTER_RE.search(full)
     if b and 50 <= int(b.group(1)) <= 100:
         p.battery_pct = int(b.group(1))
 
