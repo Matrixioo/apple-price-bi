@@ -1,4 +1,4 @@
-# Apple BI - report as of 2026-12-13
+# Apple BI - report as of 2026-12-14
 
 Active valid listings: **5756**, days of data: **12** (2026-11-30 - 2026-12-13)
 
@@ -11,6 +11,16 @@ All listings ever seen, by validation result.
 | Bazoš.cz | 12186 | 7312 | 1455 | 95 | 38 | 73 | 1099 | 136 | 313 | 17 | 1308 | 340 | 60 % |
 | Hyperinzerce.cz | 30 | 14 | 3 | 0 | 0 | 0 | 2 | 4 | 3 | 0 | 3 | 1 | 47 % |
 | Inzerko.cz | 1634 | 694 | 101 | 4 | 1 | 9 | 20 | 7 | 715 | 57 | 5 | 21 | 42 % |
+
+### Field coverage (active valid listings)
+
+Share of listings where the field was found. A low value means the listing does not say it or the parser missed it; how often the found values are *correct* is measured on a hand-labelled sample in `output/quality.md`.
+
+| Marketplace | n | Storage stated | Region known | Battery stated | Condition other than used |
+|---|---|---|---|---|---|
+| Bazoš.cz | 5050 | 85 % | 100 % | 42 % | 35 % |
+| Hyperinzerce.cz | 12 | 83 % | 58 % | 33 % | 75 % |
+| Inzerko.cz | 694 | 48 % | 99 % | 0 % | 2 % |
 
 ## 2. Median price (CZK): model x marketplace
 
