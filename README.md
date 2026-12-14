@@ -21,6 +21,19 @@ A GitHub Actions workflow runs all of this every morning and publishes the chart
 - Bazos is usually a bit cheaper than Inzerko for the same iPhone.
 - Listings priced way below the median are almost always scams or broken devices.
 
+## How accurate is it
+
+Listing titles are messy, so I checked how often the pipeline gets them wrong. I took random listings, labelled them by hand and compared them with what the pipeline produced.
+
+I used two samples. The first one (168 listings) was for finding mistakes and fixing the rules. The second one (140 different listings) was labelled only after the fixes, so it shows the real accuracy on new data:
+
+- 94 % of listings are correctly kept or thrown out (84 % before the fixes)
+- 92 % of real sales make it into the analysis (76 % before)
+- model 92 %, storage 100 %, price 100 %, region 97 %
+- condition is the weakest field at about 85 %, because "like new" vs "used" is written in free text and is partly a judgement call
+
+Details and every error are in `output/quality.md`. To check it yourself: `python quality.py evaluate --set test`.
+
 ## Running it
 
 ```
