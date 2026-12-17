@@ -44,7 +44,7 @@ python analysis.py     # KPI report
 python charts.py       # charts page
 ```
 
-`python export_powerbi.py` exports the tables to CSV for Power BI, and `docs/powerbi_guide.md` has the data model and DAX measures I used.
+`python export_powerbi.py` exports the tables to CSV for Power BI, and `docs/powerbi_guide.md` describes the data model and suggested DAX measures.
 
 ## Notes
 
