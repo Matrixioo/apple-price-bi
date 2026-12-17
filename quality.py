@@ -1,7 +1,7 @@
 """Measure how often the pipeline gets listings wrong.
 
-    python quality.py sample --set test [--n 70] [--day YYYY-MM-DD]   # draw a random sample to label by hand
-    python quality.py evaluate --set test                             # compare the pipeline with the hand labels
+    python quality.py sample --set test [--n 70] [--day YYYY-MM-DD]   # draw a random sample to label
+    python quality.py evaluate --set test                             # compare the pipeline with the labels
 
 Two samples are kept apart, like in machine learning:
 - dev:  used to find errors and fix the rules (so its accuracy after the fixes is optimistic);
@@ -21,11 +21,11 @@ import argparse
 import csv
 import math
 import random
-import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from etl.contacts import mask_contacts
 from etl.normalize import parse, parse_price
 from etl.raw_store import load_days
 from etl.regions import region_for
@@ -34,13 +34,6 @@ sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parent
 QDIR = ROOT / "data" / "quality"
 SEEDS = {"dev": 42, "test": 7}
-# the sample file is public, so contacts that sellers put into the text are masked
-EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
-PHONE_RE = re.compile(r"(?:\+?420\s?)?\b\d{3}\s?\d{3}\s?\d{3}\b")
-
-
-def mask(s: str) -> str:
-    return PHONE_RE.sub("[phone]", EMAIL_RE.sub("[email]", s or ""))
 
 INPUT_COLS = ["id", "marketplace", "url", "category_hint", "title", "description",
               "price_text", "location", "postal_code"]
@@ -68,7 +61,7 @@ def cmd_sample(name: str, n_per_marketplace: int, day: str | None) -> None:
     for mp in sorted(by_mp):
         for r in rng.sample(by_mp[mp], min(n_per_marketplace, len(by_mp[mp]))):
             rows.append({"id": f"{r.source}:{r.external_id}", "marketplace": r.source, "url": r.url,
-                         "category_hint": r.category_hint, "title": mask(r.title), "description": mask(r.description),
+                         "category_hint": r.category_hint, "title": mask_contacts(r.title), "description": mask_contacts(r.description),
                          "price_text": r.price_text, "location": r.location or "",
                          "postal_code": r.postal_code or ""} | {c: "" for c in LABEL_COLS})
     rng.shuffle(rows)  # mixed order, so the labeller does not get tired on one marketplace
@@ -120,7 +113,7 @@ def cmd_evaluate(name: str, out: Path | None) -> None:
     if not rows:
         sys.exit("No labelled rows yet (fill in true_valid = 1 or 0).")
     md = [f"# Pipeline accuracy: {name} sample\n",
-          f"Hand-labelled random sample `data/quality/{name}.csv`: **{len(rows)} listings**, stratified by marketplace. "
+          f"Random sample labelled with the help of AI, `data/quality/{name}.csv`: **{len(rows)} listings**, stratified by marketplace. "
           "Accuracy is shown with a 95 % confidence interval (Wilson). "
           "Labelling rules are in `docs/quality_labelling.md`.\n"]
 

@@ -14,7 +14,7 @@ All listings ever seen, by validation result.
 
 ### Field coverage (active valid listings)
 
-Share of listings where the field was found. A low value means the listing does not say it or the parser missed it; how often the found values are *correct* is measured on a hand-labelled sample in `output/quality.md`.
+Share of listings where the field was found. A low value means the listing does not say it or the parser missed it; how often the found values are *correct* is measured on a labelled sample in `output/quality.md`.
 
 | Marketplace | n | Storage stated | Region known | Battery stated | Condition other than used |
 |---|---|---|---|---|---|

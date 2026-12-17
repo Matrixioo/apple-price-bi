@@ -1,6 +1,6 @@
 # Pipeline accuracy: test sample
 
-Hand-labelled random sample `data/quality/test.csv`: **140 listings**, stratified by marketplace. Accuracy is shown with a 95 % confidence interval (Wilson). Labelling rules are in `docs/quality_labelling.md`.
+Random sample labelled with the help of AI `data/quality/test.csv`: **140 listings**, stratified by marketplace. Accuracy is shown with a 95 % confidence interval (Wilson). Labelling rules are in `docs/quality_labelling.md`.
 
 ## 1. Filter: is the listing a sale of a working Apple device?
 

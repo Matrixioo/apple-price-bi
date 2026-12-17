@@ -14,10 +14,13 @@ from pathlib import Path
 
 from scrapers.base import RawListing
 
+from .contacts import mask_contacts
+
 
 def _to_dict(r: RawListing) -> dict:
     d = asdict(r)
     d["posted_date"] = r.posted_date.isoformat() if r.posted_date else None
+    d["title"], d["description"] = mask_contacts(r.title), mask_contacts(r.description)
     return d
 
 

@@ -20,7 +20,9 @@ Then run `python quality.py evaluate`, which writes `output/quality.md`.
 | true_region | kraj without the word "kraj": `Praha`, `Středočeský`, `Jihomoravský`, `Vysočina`, ...; `Neznámý` if it cannot be told |
 | notes | anything unclear |
 
-Decisions used in the current sample:
+The current samples (dev and test) were labelled with the help of AI.
+
+Decisions used in the current samples:
 - Truth is what the scraped title and description say (list pages show a shortened description).
 - `like_new` only for explicit wording: jako nový, zánovní, perfektní / top stav, bez škrábanců, stav A+, no signs of use. "Pěkný", "výborný" or "super stav" is `used`.
 - A cracked display or back glass counts as damaged (`true_valid = 0`); a cracked screen protector does not.

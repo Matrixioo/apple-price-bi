@@ -1,6 +1,6 @@
 # Pipeline accuracy
 
-Hand-labelled random sample: **168 listings**, stratified by marketplace. Accuracy is shown with a 95 % confidence interval (Wilson). Labelling rules are in `docs/quality_labelling.md`.
+Random sample labelled with the help of AI: **168 listings**, stratified by marketplace. Accuracy is shown with a 95 % confidence interval (Wilson). Labelling rules are in `docs/quality_labelling.md`.
 
 ## 1. Filter: is the listing a sale of a working Apple device?
 

@@ -52,7 +52,7 @@ def main() -> None:
                     [[mp, sum(d.values())] + [d.get(r, 0) for r in reasons]
                      + [f"{100 * d.get('OK', 0) / sum(d.values()):.0f} %"] for mp, d in dq.items()]))
 
-    # 1b. Field coverage: how often a field could be filled at all (no hand labels needed)
+    # 1b. Field coverage: how often a field could be filled at all (no labels needed)
     cov = defaultdict(lambda: defaultdict(int))
     for x in L:
         c = cov[x["mp"]]
@@ -64,7 +64,7 @@ def main() -> None:
     md.append("\n### Field coverage (active valid listings)\n")
     md.append("Share of listings where the field was found. A low value means the listing does not say it "
               "or the parser missed it; how often the found values are *correct* is measured on a "
-              "hand-labelled sample in `output/quality.md`.\n")
+              "labelled sample in `output/quality.md`.\n")
     md.append(table(["Marketplace", "n", "Storage stated", "Region known", "Battery stated", "Condition other than used"],
                     [[mp, c["n"]] + [f"{100 * c[k] / c['n']:.0f} %" for k in ("gb", "region", "bat", "cond")]
                      for mp, c in sorted(cov.items())]))

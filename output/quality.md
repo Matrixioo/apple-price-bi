@@ -1,6 +1,6 @@
 # Pipeline accuracy: summary
 
-How often the pipeline misreads a listing, measured on hand-labelled random samples
+How often the pipeline misreads a listing, measured on random samples labelled with the help of AI
 (`python quality.py evaluate --set dev|test`, labelling rules in `docs/quality_labelling.md`).
 
 Two samples are kept apart:

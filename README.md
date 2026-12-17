@@ -13,7 +13,7 @@ Live charts (updated every day): https://matrixioo.github.io/apple-price-bi/
 3. The data is loaded into a SQLite warehouse with a star schema. The fact table stores one row per listing per day, so you can see price changes and how long a listing stays online (a rough proxy for how fast it sells).
 4. `analysis.py` writes a KPI report to `output/report.md` and `charts.py` builds an interactive page with price charts.
 
-A GitHub Actions workflow runs all of this every morning and publishes the charts to GitHub Pages.
+A GitHub Actions workflow runs all of this every day and publishes the charts to GitHub Pages.
 
 ## Some early findings
 
@@ -23,7 +23,7 @@ A GitHub Actions workflow runs all of this every morning and publishes the chart
 
 ## How accurate is it
 
-Listing titles are messy, so I checked how often the pipeline gets them wrong. I took random listings, labelled them by hand and compared them with what the pipeline produced.
+Listing titles are messy, so I checked how often the pipeline gets them wrong. I took random listings, labelled them with the help of AI and compared them with what the pipeline produced.
 
 I used two samples. The first one (168 listings) was for finding mistakes and fixing the rules. The second one (140 different listings) was labelled only after the fixes, so it shows the real accuracy on new data:
 
@@ -49,7 +49,7 @@ python charts.py       # charts page
 ## Notes
 
 - The scrapers respect robots.txt and wait 2 seconds between requests. Sbazar.cz is not included because its robots.txt blocks crawlers, and Facebook Marketplace needs a login.
-- No seller names or contacts are stored.
+- Seller names are not stored. Phone numbers and emails that sellers write into the listing text are masked.
 - Prices are asking prices, not real sale prices.
 
 Built with Python, SQLite and SQL.
