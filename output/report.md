@@ -1,6 +1,6 @@
 # Apple BI - report as of 2026-12-17
 
-Active valid listings: **6368**, days of data: **15** (2026-11-30 - 2026-12-17)
+Active valid listings: **6515**, days of data: **15** (2026-11-30 - 2026-12-17)
 
 ## 1. Marketplaces and data quality
 
@@ -8,7 +8,7 @@ All listings ever seen, by validation result.
 
 | Marketplace | Total | OK | accessory | buy_request | exchange | fake_or_partial | model_unknown | no_price | not_apple_device | other_brand | parts_or_broken | price_out_of_range | % valid |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Bazoš.cz | 13682 | 9471 | 1587 | 101 | 42 | 35 | 731 | 168 | 346 | 18 | 857 | 326 | 69 % |
+| Bazoš.cz | 13872 | 9614 | 1602 | 102 | 42 | 35 | 747 | 170 | 346 | 18 | 868 | 328 | 69 % |
 | Hyperinzerce.cz | 30 | 18 | 1 | 0 | 0 | 0 | 1 | 4 | 3 | 0 | 2 | 1 | 60 % |
 | Inzerko.cz | 1646 | 695 | 104 | 4 | 1 | 6 | 25 | 8 | 720 | 57 | 5 | 21 | 42 % |
 
@@ -18,7 +18,7 @@ Share of listings where the field was found. A low value means the listing does 
 
 | Marketplace | n | Storage stated | Region known | Battery stated | Condition other than used |
 |---|---|---|---|---|---|
-| Bazoš.cz | 5657 | 87 % | 100 % | 44 % | 42 % |
+| Bazoš.cz | 5804 | 87 % | 100 % | 44 % | 42 % |
 | Hyperinzerce.cz | 16 | 75 % | 56 % | 38 % | 88 % |
 | Inzerko.cz | 695 | 49 % | 99 % | 1 % | 2 % |
 
@@ -28,71 +28,71 @@ Top 25 most frequent configurations, listing counts in brackets. Spread = differ
 
 | Model | GB | n | Bazoš.cz | Hyperinzerce.cz | Inzerko.cz | Spread |
 |---|---|---|---|---|---|---|
-| iPhone 13 | 128 | 192 | 6 000 (177) | 3 400 (2) | 4 800 (13) | 76 % |
-| iPhone 15 Pro Max | 256 | 162 | 14 990 (148) | - | 15 250 (14) | 2 % |
-| iPhone 16 Pro Max | 256 | 152 | 18 990 (142) | - | 20 725 (10) | 9 % |
-| iPhone 15 Pro | 128 | 151 | 13 000 (147) | 13 000 (1) | 13 900 (3) | 7 % |
-| iPhone 17 Pro Max | 256 | 149 | 26 000 (144) | - | 26 500 (5) | 2 % |
-| iPhone 16 Pro | 128 | 138 | 16 490 (136) | - | 15 000 (2) | 10 % |
-| iPhone 15 | 128 | 136 | 11 000 (131) | - | 10 500 (5) | 5 % |
-| iPhone 14 Pro | 128 | 135 | 10 394 (124) | - | 11 000 (11) | 6 % |
+| iPhone 13 | 128 | 196 | 6 000 (181) | 3 400 (2) | 4 800 (13) | 76 % |
+| iPhone 15 Pro Max | 256 | 165 | 14 990 (151) | - | 15 250 (14) | 2 % |
+| iPhone 16 Pro Max | 256 | 159 | 18 990 (149) | - | 20 725 (10) | 9 % |
+| iPhone 17 Pro Max | 256 | 158 | 25 999 (153) | - | 26 500 (5) | 2 % |
+| iPhone 15 Pro | 128 | 155 | 13 000 (151) | 12 800 (1) | 13 900 (3) | 9 % |
+| iPhone 16 Pro | 128 | 142 | 16 490 (140) | - | 15 000 (2) | 10 % |
+| iPhone 14 Pro | 128 | 140 | 10 490 (129) | - | 11 000 (11) | 5 % |
+| iPhone 15 | 128 | 139 | 11 000 (134) | - | 10 500 (5) | 5 % |
+| iPhone 14 | 128 | 120 | 7 900 (111) | 4 000 (1) | 9 000 (8) | 125 % |
 | iPhone 16 Pro | 256 | 118 | 18 000 (113) | - | 19 299 (5) | 7 % |
-| iPhone 14 | 128 | 118 | 7 900 (109) | 4 000 (1) | 9 000 (8) | 125 % |
-| iPhone 17 | 256 | 112 | 19 990 (109) | 8 200 (1) | 25 750 (2) | 214 % |
-| iPhone 17 Pro | 256 | 112 | 24 500 (106) | - | 27 500 (6) | 12 % |
-| iPhone 18 Pro | 256 | 108 | 31 500 (107) | - | 33 500 (1) | 6 % |
-| iPhone 15 Pro | 256 | 99 | 14 500 (91) | - | 16 500 (8) | 14 % |
-| Apple Watch | ? | 98 | 2 500 (78) | - | 4 500 (20) | 80 % |
-| iPhone 13 Pro | 128 | 87 | 8 500 (80) | 8 500 (1) | 9 500 (6) | 12 % |
-| iPhone 16 | 128 | 81 | 14 990 (77) | 15 200 (1) | 17 000 (3) | 13 % |
-| iPhone 14 Pro | 256 | 73 | 10 000 (70) | - | 15 000 (3) | 50 % |
-| iPhone 13 mini | 128 | 69 | 6 594 (64) | - | 6 500 (5) | 1 % |
+| iPhone 17 Pro | 256 | 118 | 24 495 (112) | - | 27 500 (6) | 12 % |
+| iPhone 17 | 256 | 115 | 19 945 (112) | 8 200 (1) | 25 750 (2) | 214 % |
+| iPhone 18 Pro | 256 | 112 | 31 499 (111) | - | 33 500 (1) | 6 % |
+| iPhone 15 Pro | 256 | 105 | 14 500 (97) | - | 16 500 (8) | 14 % |
+| Apple Watch | ? | 99 | 2 500 (79) | - | 4 500 (20) | 80 % |
+| iPhone 13 Pro | 128 | 90 | 8 500 (83) | 8 500 (1) | 9 500 (6) | 12 % |
+| iPhone 16 | 128 | 83 | 14 990 (79) | 15 200 (1) | 17 000 (3) | 13 % |
+| iPhone 14 Pro | 256 | 76 | 10 000 (73) | - | 15 000 (3) | 50 % |
+| iPhone 13 mini | 128 | 71 | 6 594 (66) | - | 6 500 (5) | 1 % |
+| iPhone 11 | 64 | 70 | 3 000 (58) | - | 2 500 (12) | 20 % |
 | iPhone 12 | 64 | 65 | 3 950 (58) | 4 500 (1) | 4 250 (6) | 14 % |
-| iPhone 11 | 64 | 65 | 3 000 (53) | - | 2 500 (12) | 20 % |
-| iPhone 18 Pro Max | 256 | 62 | 34 745 (62) | - | - | - |
-| iPhone 14 Pro Max | 128 | 56 | 11 500 (53) | - | 13 000 (3) | 13 % |
-| iPhone SE 2 | 64 | 53 | 2 150 (52) | - | 2 190 (1) | 2 % |
-| iPad Air | 128 | 47 | 14 999 (45) | - | 13 500 (2) | 11 % |
+| iPhone 18 Pro Max | 256 | 63 | 34 500 (63) | - | - | - |
+| iPhone 14 Pro Max | 128 | 57 | 11 250 (54) | - | 13 000 (3) | 16 % |
+| iPhone SE 2 | 64 | 54 | 2 200 (53) | - | 2 190 (1) | 0 % |
+| iPad Air | 128 | 49 | 15 000 (47) | - | 13 500 (2) | 11 % |
 
 ## 3. iPhone depreciation: median used price by model release year
 
 | Release year | Age (years) | n | Median CZK |
 |---|---|---|---|
-| 2025 | 1 | 411 | 24 000 |
-| 2024 | 2 | 594 | 17 500 |
-| 2023 | 3 | 693 | 13 500 |
-| 2022 | 4 | 571 | 9 500 |
-| 2021 | 5 | 569 | 7 000 |
-| 2020 | 6 | 422 | 4 200 |
-| 2019 | 7 | 199 | 3 500 |
-| 2018 | 8 | 93 | 2 500 |
+| 2025 | 1 | 431 | 24 000 |
+| 2024 | 2 | 610 | 17 500 |
+| 2023 | 3 | 710 | 13 500 |
+| 2022 | 4 | 583 | 9 500 |
+| 2021 | 5 | 580 | 7 000 |
+| 2020 | 6 | 428 | 4 200 |
+| 2019 | 7 | 207 | 3 500 |
+| 2018 | 8 | 94 | 2 500 |
 | 2017 | 9 | 28 | 3 495 |
 
 ## 4. Condition premium (median across configurations, relative to "used")
 
 | Condition | Configurations | Premium |
 |---|---|---|
-| like_new | 202 | +7 % |
-| new | 125 | +9 % |
+| like_new | 205 | +7 % |
+| new | 127 | +9 % |
 
 ## 5. Regional price index (100 = national median for the same configuration)
 
 | Region | n | Index |
 |---|---|---|
-| Praha | 2139 | 100 |
-| Jihomoravský | 821 | 100 |
-| Moravskoslezský | 631 | 103 |
-| Středočeský | 525 | 97 |
-| Jihočeský | 267 | 103 |
-| Ústecký | 259 | 97 |
-| Plzeňský | 195 | 103 |
-| Olomoucký | 187 | 106 |
-| Královéhradecký | 185 | 99 |
-| Zlínský | 163 | 100 |
-| Pardubický | 156 | 99 |
-| Liberecký | 130 | 95 |
-| Vysočina | 105 | 96 |
-| Karlovarský | 65 | 99 |
+| Praha | 2189 | 100 |
+| Jihomoravský | 832 | 100 |
+| Moravskoslezský | 662 | 103 |
+| Středočeský | 529 | 98 |
+| Jihočeský | 272 | 102 |
+| Ústecký | 266 | 96 |
+| Plzeňský | 201 | 103 |
+| Olomoucký | 191 | 106 |
+| Královéhradecký | 186 | 99 |
+| Zlínský | 174 | 100 |
+| Pardubický | 159 | 100 |
+| Liberecký | 143 | 95 |
+| Vysočina | 106 | 96 |
+| Karlovarský | 66 | 96 |
 | Neznámý | 30 | 91 |
 
 ## 6. Deals (price <= 80 % of the configuration median)
@@ -101,26 +101,26 @@ A price that is too low is a common sign of fraud or a hidden defect - a busines
 
 | Model | GB | Marketplace | Region | Price | Median | % of median | Link |
 |---|---|---|---|---|---|---|---|
-| iPhone 18 Pro Max | 256 | Bazoš.cz | Středočeský | 990 | 34 745 | 3 % | [link](https://mobil.bazos.cz/inzerat/226298655/iphone-18-pro-max.php) |
-| iPhone 18 Pro Max | 256 | Bazoš.cz | Praha | 999 | 34 745 | 3 % | [link](https://mobil.bazos.cz/inzerat/225386024/iphone-18-pro-max-256-gb-burgundska.php) |
-| iPhone 18 Pro Max | 256 | Bazoš.cz | Praha | 1 000 | 34 745 | 3 % | [link](https://mobil.bazos.cz/inzerat/226330533/iphone-18-pro-max.php) |
-| iPhone 18 Pro Max | 256 | Bazoš.cz | Jihomoravský | 1 999 | 34 745 | 6 % | [link](https://mobil.bazos.cz/inzerat/225426672/iphone-18-pro-max-256gb.php) |
+| iPhone 18 Pro Max | 256 | Bazoš.cz | Středočeský | 990 | 34 500 | 3 % | [link](https://mobil.bazos.cz/inzerat/226298655/iphone-18-pro-max.php) |
+| iPhone 18 Pro Max | 256 | Bazoš.cz | Praha | 999 | 34 500 | 3 % | [link](https://mobil.bazos.cz/inzerat/225386024/iphone-18-pro-max-256-gb-burgundska.php) |
+| iPhone 18 Pro Max | 256 | Bazoš.cz | Praha | 1 000 | 34 500 | 3 % | [link](https://mobil.bazos.cz/inzerat/226330533/iphone-18-pro-max.php) |
+| iPhone 18 Pro Max | 256 | Bazoš.cz | Jihomoravský | 1 999 | 34 500 | 6 % | [link](https://mobil.bazos.cz/inzerat/225426672/iphone-18-pro-max-256gb.php) |
 | iPhone 14 Pro Max | ? | Bazoš.cz | Moravskoslezský | 800 | 12 500 | 6 % | [link](https://mobil.bazos.cz/inzerat/227395397/iphone-14-pro-max-orig-front-camera-flex-predni-kamera.php) |
-| iPad Air | 128 | Bazoš.cz | Jihomoravský | 1 000 | 14 500 | 7 % | [link](https://pc.bazos.cz/inzerat/227647901/ipad-air-2.php) |
+| iPad Air | 128 | Bazoš.cz | Jihomoravský | 1 000 | 14 999 | 7 % | [link](https://pc.bazos.cz/inzerat/227647901/ipad-air-2.php) |
 | iPhone 17 Pro Max | ? | Bazoš.cz | Jihomoravský | 1 800 | 25 000 | 7 % | [link](https://mobil.bazos.cz/inzerat/226049763/telesin-master-grip-for-apple-iphone-17-pro-max.php) |
 | iPhone 15 | 128 | Inzerko.cz | Praha | 999 | 11 000 | 9 % | [link](https://inzerko.cz/show/iphone-15-128gb) |
 | iPhone 15 Pro Max | ? | Bazoš.cz | Jihomoravský | 1 500 | 16 000 | 9 % | [link](https://mobil.bazos.cz/inzerat/225628435/poloprofesionalni-foto-klec-apple-iphone-15-pro-max.php) |
 | iPhone 14 Pro Max | ? | Bazoš.cz | Moravskoslezský | 1 200 | 12 500 | 10 % | [link](https://mobil.bazos.cz/inzerat/225311756/zadni-kamera-iphone-14-pro-max-originalni.php) |
-| iPad Air | 128 | Bazoš.cz | Středočeský | 1 500 | 14 500 | 10 % | [link](https://pc.bazos.cz/inzerat/227338541/apple-ipad-air-2-128-gb-wi-fi-4g-lte.php) |
-| iPad Air | 128 | Bazoš.cz | Jihočeský | 1 500 | 14 500 | 10 % | [link](https://pc.bazos.cz/inzerat/227525256/ipad-air-2-wi-fi-128-gb.php) |
+| iPad Air | 128 | Bazoš.cz | Středočeský | 1 500 | 14 999 | 10 % | [link](https://pc.bazos.cz/inzerat/227338541/apple-ipad-air-2-128-gb-wi-fi-4g-lte.php) |
+| iPad Air | 128 | Bazoš.cz | Jihočeský | 1 500 | 14 999 | 10 % | [link](https://pc.bazos.cz/inzerat/227525256/ipad-air-2-wi-fi-128-gb.php) |
 | iPhone 16 | ? | Bazoš.cz | Jihomoravský | 1 500 | 14 500 | 10 % | [link](https://mobil.bazos.cz/inzerat/226124234/iphone-16-repair-kit.php) |
 | iPad Mini | 128 | Bazoš.cz | Královéhradecký | 1 490 | 12 000 | 12 % | [link](https://pc.bazos.cz/inzerat/227308555/ipad-mini-4-128gb-wifi.php) |
 | iPad Mini | 128 | Bazoš.cz | Praha | 1 499 | 12 000 | 12 % | [link](https://mobil.bazos.cz/inzerat/226846733/prodam-ipad-mini-wifi-128-gb-retina-viz-realne-foto.php) |
 | iPad Mini | 128 | Bazoš.cz | Liberecký | 1 500 | 12 000 | 12 % | [link](https://pc.bazos.cz/inzerat/227609890/apple-ipad-mini-4.php) |
 | iPad Air | 64 | Bazoš.cz | Praha | 1 000 | 7 744 | 13 % | [link](https://mobil.bazos.cz/inzerat/227507241/apple-ipad-air-64-gb-a1474-krasny-stav-baterie-91.php) |
+| iPad Air | 128 | Bazoš.cz | Praha | 1 990 | 14 999 | 13 % | [link](https://pc.bazos.cz/inzerat/227687095/ipad-air-2-128-gb-wifi.php) |
 | iPhone 13 Pro | ? | Bazoš.cz | Moravskoslezský | 800 | 6 000 | 13 % | [link](https://mobil.bazos.cz/inzerat/226521769/predni-kamera-iphone-13-pro-original-demont.php) |
-| Apple Watch | ? | Bazoš.cz | Praha | 400 | 2 945 | 14 % | [link](https://mobil.bazos.cz/inzerat/225971333/reminky-na-apple-watch-38mm-3-ks.php) |
-| Apple Watch | ? | Bazoš.cz | Jihomoravský | 400 | 2 945 | 14 % | [link](https://mobil.bazos.cz/inzerat/225730676/originalni-apple-watch-magnetic-fast-charger-usbc-1-m-a25.php) |
+| iPad Air | 128 | Bazoš.cz | Vysočina | 2 000 | 14 999 | 13 % | [link](https://mobil.bazos.cz/inzerat/226570475/ipad-air-2-2014-128gb.php) |
 
 ## 7. Liquidity: days a listing stays online before it is removed
 
@@ -136,7 +136,7 @@ A price that is too low is a common sign of fraud or a hidden defect - a busines
 | iPhone 16 Pro Max | 240 | 11.8 |
 | Apple Watch Ultra 3 | 13 | 12.7 |
 | iPhone 15 | 156 | 12.8 |
-| iPhone 18 Pro | 170 | 12.9 |
+| iPhone 18 Pro | 168 | 12.9 |
 | iPhone 17 Air | 8 | 13.0 |
 | iPad | 7 | 13.3 |
 | iPhone 16 Pro | 296 | 13.9 |
@@ -145,7 +145,7 @@ A price that is too low is a common sign of fraud or a hidden defect - a busines
 | iPhone 15 Pro Max | 133 | 14.6 |
 | iPhone 17 Pro Max | 225 | 14.6 |
 | iPhone 16 Plus | 33 | 14.7 |
-| iPhone 18 Pro Max | 95 | 14.8 |
+| iPhone 18 Pro Max | 93 | 14.9 |
 | Apple Watch Series 10 | 15 | 15.0 |
 | iPhone 12 Pro | 47 | 15.6 |
 | iPhone XR | 44 | 16.0 |
