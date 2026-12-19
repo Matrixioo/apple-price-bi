@@ -28,6 +28,7 @@ JOIN dim_product p     ON p.product_key     = f.product_key
 JOIN dim_condition c   ON c.condition_key   = f.condition_key
 JOIN dim_region r      ON r.region_key      = f.region_key
 WHERE l.is_active = 1 AND l.is_valid = 1
+  AND l.last_seen = (SELECT MAX(x.last_seen) FROM dim_listing x WHERE x.marketplace_key = l.marketplace_key)
 """
 
 

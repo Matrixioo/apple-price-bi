@@ -98,6 +98,7 @@ CREATE TABLE IF NOT EXISTS dim_listing (
     invalid_reason  TEXT,
     UNIQUE (marketplace_key, external_id)
 );
+CREATE INDEX IF NOT EXISTS ix_listing_seen ON dim_listing(marketplace_key, last_seen);
 
 -- ---------- fact ----------
 CREATE TABLE IF NOT EXISTS fact_listing_snapshot (
@@ -117,7 +118,9 @@ CREATE INDEX IF NOT EXISTS ix_fact_mp      ON fact_listing_snapshot(marketplace_
 
 -- ---------- analytical views ----------
 DROP VIEW IF EXISTS v_listing_current;
-CREATE VIEW v_listing_current AS          -- latest known price of every active listing
+-- Listings seen in the last crawl of their marketplace, with the latest price.
+-- is_active alone is not enough: outside fully crawled categories a listing is never marked as ended.
+CREATE VIEW v_listing_current AS
 SELECT l.listing_key, m.name AS marketplace, p.family, p.model, p.storage_gb,
        c.code AS condition, r.region_name AS region, f.price_czk, f.views, f.is_top,
        l.battery_pct, l.first_seen, l.url, p.new_price_czk, p.release_year,
@@ -129,7 +132,8 @@ JOIN dim_marketplace m ON m.marketplace_key = f.marketplace_key
 JOIN dim_product p     ON p.product_key     = f.product_key
 JOIN dim_condition c   ON c.condition_key   = f.condition_key
 JOIN dim_region r      ON r.region_key      = f.region_key
-WHERE l.is_active = 1 AND l.is_valid = 1;
+WHERE l.is_active = 1 AND l.is_valid = 1
+  AND l.last_seen = (SELECT MAX(x.last_seen) FROM dim_listing x WHERE x.marketplace_key = l.marketplace_key);
 
 DROP VIEW IF EXISTS v_listing_lifetime;
 CREATE VIEW v_listing_lifetime AS         -- how many days a listing was online (proxy for time to sell)
